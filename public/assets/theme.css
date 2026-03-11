@@ -1,0 +1,158 @@
+:root {
+    --sv-primary: #0b3d91;
+    /* deep blue from logo */
+    --sv-primary-600: #123f9a;
+    --sv-accent: #ffd400;
+    /* yellow from logo */
+    --sv-muted: #f3f6fb;
+    --sv-text: #0f1724;
+}
+
+/* Global body background */
+body {
+    background-color: var(--sv-muted);
+    color: var(--sv-text);
+}
+
+/* Header */
+.sv-header {
+    background-color: var(--sv-primary);
+    color: #fff;
+}
+
+.sv-header a {
+    color: rgba(255, 255, 255, 0.95);
+}
+
+/* Sidebar brand */
+.sv-sidebar-brand {
+    background: var(--sv-primary);
+    color: #fff;
+}
+
+.sv-sidebar-brand h2 {
+    margin: 0;
+}
+
+/* Primary button */
+.sv-btn {
+    background-color: var(--sv-primary) !important;
+    color: #fff !important;
+}
+
+.sv-btn:hover {
+    background-color: var(--sv-primary-600) !important;
+}
+
+/* Accent link */
+.sv-link {
+    color: var(--sv-accent);
+}
+
+.sv-link:hover {
+    color: #e6b800;
+}
+
+/* Card style */
+.sv-card {
+    background: #fff;
+    border-radius: .5rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 36, 0.06);
+    padding: 1rem;
+}
+
+/* Sidebar links */
+.sv-sidebar a {
+    display: block;
+    padding: .5rem .75rem;
+    border-radius: .375rem;
+    color: var(--sv-text);
+}
+
+.sv-sidebar a:hover {
+    background: rgba(11, 61, 145, 0.06);
+}
+
+/* Small helpers */
+.sv-accent-badge {
+    background: var(--sv-accent);
+    color: #07203a;
+    padding: .125rem .5rem;
+    border-radius: .25rem;
+    font-weight: 600;
+}
+
+/* Responsive sidebar: off-canvas on small screens */
+.sv-sidebar {
+    width: 16rem;
+}
+
+.sv-overlay {
+    display: none;
+}
+
+/* Collapsed sidebar state */
+body.sv-sidebar-collapsed .sv-sidebar {
+    width: 4.5rem;
+}
+
+body.sv-sidebar-collapsed .sv-sidebar .sv-brand-text,
+body.sv-sidebar-collapsed .sv-sidebar .sv-brand-user,
+body.sv-sidebar-collapsed .sv-sidebar .sv-link-text {
+    display: none;
+}
+
+body.sv-sidebar-collapsed .sv-sidebar .sv-brand-icon {
+    margin-right: 0;
+}
+
+body.sv-sidebar-collapsed .sv-sidebar a {
+    justify-content: center;
+}
+
+body.sv-sidebar-collapsed main {
+    padding-left: 0;
+}
+
+@media (max-width: 768px) {
+    .sv-sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        transform: translateX(-110%);
+        z-index: 60;
+        transition: transform .25s ease-in-out;
+        width: 16rem;
+    }
+
+    body.sv-sidebar-open .sv-sidebar {
+        transform: translateX(0);
+    }
+
+    .sv-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.4);
+        z-index: 50;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s;
+    }
+
+    body.sv-sidebar-open .sv-overlay {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* Ensure main content scrolls when sidebar closed */
+    .sv-card {
+        margin: 0;
+    }
+}
+
+/* transition for sidebar width */
+.sv-sidebar {
+    transition: width .2s ease-in-out, transform .25s ease-in-out;
+}
